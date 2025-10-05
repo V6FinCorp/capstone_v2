@@ -1,0 +1,24 @@
+Create a new code under "capstone_v2" with below modules:
+1) Data fetch : fetch data only from upstox api as in method "upstox-automated-trader\src\vendor\scanners\data_loader"
+2) Generate indicators: for each symbols as in:
+	upstox-automated-trader\src\vendor\scanners\dma_scanner.py
+	upstox-automated-trader\src\vendor\scanners\ema_scanner.py
+	upstox-automated-trader\src\vendor\scanners\rsi_scanner.py
+3) Build the stratergies: as in "stratergies" folder content
+4) Risk Controls: Apply risk controls: 
+	position sizing, 
+	stop loss, 
+	profit targets, 
+	max drawdown limits.
+5) Backtest : Generate backtest-ready logs and performance reports : as per "pip install backtesting" or "https://github.com/kernc/backtesting.py"
+6) Config file: place a common config file to configure all the above with inputs like symbols to screen, duration, threshold, risk reward ratio, etc.
+7) UI: Prepare a table of content to display 2,3,4 and 5 for each symbols which should be a decision making system also to monitor the palced orders in live.
+8) Deliverables : 
+	a) paper_trade.py script for sandbox execution.
+	b) performance_report.pdf with equity curve and metrics.
+9) Rules:
+	a) there should not be any mock data in the code.
+	b) all inputs should be only in config file.
+	c) keep the folder/file structure as per above modules.
+	d) incase of creating any new files for testing, place it under a folder "test" and should be remove at the end.
+10) in short, new code should be the combination of all the existing codes and the deliver a clean and optimised code.

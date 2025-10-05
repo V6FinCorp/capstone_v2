@@ -1,0 +1,38 @@
+{
+  "symbols": ["TCS"],
+  "days_back": 180,
+  "timeframes": ["60m"],
+  "indicators": {
+    "rsi": { "length": 14, "overbought": 70, "oversold": 30 },
+    "ema": { "fast": 9, "slow": 21 },
+    "dma": { "periods": [5, 13, 21] }
+  },
+  "data_fetch": {
+    "chunk_days": 30,
+    "log_chunks": true,
+    "simple_fetch": false
+  },
+  "strategy": {
+    "name": "simple_ema_rsi",
+    "params": { "rsi_threshold": 30, "ema_cross": true }
+  },
+  "risk": {
+    "portfolio_value": 100000,
+    "position_risk_pct": 0.01,
+    "risk_reward": 2.0,
+    "max_drawdown_pct": 0.2
+  },
+  "backtest": {
+    "start": "2024-01-01",
+    "end": "2024-12-31",
+    "initial_cash": 100000
+  },
+  "output": {
+    "signals_dir": "data/signals",
+    "backtest_dir": "data/backtests",
+    "performance_pdf": "data/performance_report.pdf"
+  },  
+  "data_source_csv": {
+    "RELIANCE": "data/RELIANCE_5m.csv"
+  }
+}

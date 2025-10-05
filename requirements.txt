@@ -1,0 +1,12 @@
+pandas
+numpy
+python-dotenv
+jsonschema
+backtesting
+matplotlib
+seaborn
+reportlab
+pytest
+requests
+# Optional: Upstox SDK if available
+# upstox-client
