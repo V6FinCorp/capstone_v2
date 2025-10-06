@@ -382,6 +382,36 @@ def fetch_ohlc_rest(symbol: str, timeframe: str = "5m", days_back: int = 30) -> 
 
 def fetch_ohlc(symbol: str, timeframe: str = "5m", days_back: int = 30, **kwargs) -> pd.DataFrame:
     """Unified fetch call: try SDK then REST. Raises when neither is available."""
+    # First try vendor scanners' data_loader (if present in workspace)
+    try:
+        # vendor scanners are located in upstox-automated-trader/src/vendor/scanners
+        vendor_path = Path(__file__).resolve().parents[6] / 'upstox-automated-trader' / 'src' / 'vendor' / 'scanners'
+        data_loader_path = vendor_path / 'data_loader'
+        if data_loader_path.exists():
+            import sys as _sys
+            _sys.path.insert(0, str(data_loader_path))
+            try:
+                from data_loader import fetch_data_for_symbol
+                csv_path = fetch_data_for_symbol(symbol, days_back)
+                if csv_path and Path(csv_path).exists():
+                    df = pd.read_csv(csv_path)
+                    # try to normalise to expected columns
+                    if 'date' in df.columns:
+                        df['date'] = pd.to_datetime(df['date'])
+                        df.set_index('date', inplace=True)
+                    elif 'timestamp' in df.columns:
+                        df['timestamp'] = pd.to_datetime(df['timestamp'])
+                        df.set_index('timestamp', inplace=True)
+                    return df
+            except Exception:
+                # fall through to SDK/REST
+                pass
+
+    except Exception:
+        # ignore vendor loader errors and continue
+        pass
+
+    # Next try SDK
     try:
         return fetch_ohlc_sdk(symbol, timeframe=timeframe, days_back=days_back, **kwargs)
     except Exception:

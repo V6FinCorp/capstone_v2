@@ -1,0 +1,36 @@
+Start                     2025-04-09 09:15...
+End                       2025-10-06 15:25...
+Duration                    180 days 06:10:00
+Exposure Time [%]                         0.0
+Equity Final [$]                     105249.6
+Equity Peak [$]                      107010.8
+Return [%]                             5.2496
+Buy & Hold Return [%]                16.75937
+Return (Ann.) [%]                    11.14706
+Volatility (Ann.) [%]                 15.2905
+CAGR [%]                              7.41484
+Sharpe Ratio                          0.72902
+Sortino Ratio                         1.20482
+Calmar Ratio                          1.11098
+Alpha [%]                            15.55154
+Beta                                  -0.6147
+Max. Drawdown [%]                   -10.03352
+Avg. Drawdown [%]                    -0.66817
+Max. Drawdown Duration       52 days 23:45:00
+Avg. Drawdown Duration        2 days 16:46:00
+# Trades                                    0
+Win Rate [%]                              NaN
+Best Trade [%]                            NaN
+Worst Trade [%]                           NaN
+Avg. Trade [%]                            NaN
+Max. Trade Duration                       NaN
+Avg. Trade Duration                       NaN
+Profit Factor                             NaN
+Expectancy [%]                            NaN
+SQN                                       NaN
+Kelly Criterion                           NaN
+_strategy                     SignalsStrategy
+_equity_curve                             ...
+_trades                   Empty DataFrame
+...
+dtype: object

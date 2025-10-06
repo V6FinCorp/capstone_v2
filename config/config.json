@@ -1,5 +1,5 @@
 {
-  "symbols": ["TCS"],
+  "symbols": ["RELIANCE"],
   "days_back": 180,
   "timeframes": ["60m"],
   "indicators": {
@@ -14,7 +14,7 @@
   },
   "strategy": {
     "name": "simple_ema_rsi",
-    "params": { "rsi_threshold": 30, "ema_cross": true }
+    "params": { "rsi_threshold": 50, "ema_cross": true }
   },
   "risk": {
     "portfolio_value": 100000,
